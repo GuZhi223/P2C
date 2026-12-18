@@ -1,0 +1,6 @@
+<resources>
+    <string-array name="scope">
+        <item>com.heytap.mydevices</item>
+        <item>com.android.systemui</item>
+    </string-array>
+</resources>

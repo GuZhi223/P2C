@@ -1,0 +1,45 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+android {
+    namespace 'io.github.p2c'
+    compileSdk 37
+    buildFeatures { compose true; buildConfig true }
+    defaultConfig {
+        applicationId 'io.github.p2c'
+        minSdk 33
+        targetSdk 36
+        versionCode 11
+        versionName '0.2.9'
+        testInstrumentationRunner 'io.github.p2c.OfflineChecks'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        piva {
+            initWith debug
+            matchingFallbacks = ['debug']
+            versionNameSuffix '-private'
+        }
+    }
+}
+def cacheJar = { path, digest ->
+    def f = new File(gradle.gradleUserHomeDir, "caches/modules-2/files-2.1/$path")
+    if (!f.exists()) return null
+    assert java.security.MessageDigest.getInstance("SHA-1").digest(f.bytes).encodeHex().toString() == digest
+    files(f)
+}
+dependencies {
+    implementation 'top.yukonga.miuix.kmp:miuix-ui-android:0.9.2'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    compileOnly(cacheJar("de.robv.android.xposed/api/82/35866b507b360d4789ff389ad7386b6e8bbf6cc4/api-82.jar","35866b507b360d4789ff389ad7386b6e8bbf6cc4") ?: 'de.robv.android.xposed:api:82')
+    testImplementation 'junit:junit:4.13.2'
+}

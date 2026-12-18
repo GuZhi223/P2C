@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Transparent generated cooler mark, padded for adaptive-icon safe zones. -->
+    <item
+        android:drawable="@drawable/p2c_launcher"
+        android:gravity="center" />
+</layer-list>
